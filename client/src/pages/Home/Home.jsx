@@ -220,7 +220,7 @@ function Home() {
           <div className={styles.heroGrid}>
             <div>
               <span className={styles.eyebrow}>GaleoLab Platform</span>
-              <h1>The AI Engineering Platform for the Next Generation of Manufacturing</h1>
+              <h1>The AI Engineering Tools for the Next Generation of Manufacturing, Mechanical &amp; Aerospace Engineering.</h1>
               <p className={styles.heroText}>
                 Design, simulate, optimize and validate engineering products using AI-powered CAD, CFD, FEA and Digital Twin technologies from a single cloud platform.
               </p>
