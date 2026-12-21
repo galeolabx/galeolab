@@ -14,7 +14,7 @@
   margin: 0 auto;
   padding: var(--section-space) var(--page-gutter);
   display: grid;
-  grid-template-columns: 1.7fr repeat(6, minmax(0, 1fr));
+  grid-template-columns: 1.7fr repeat(3, minmax(0, 1fr));
   gap: 30px;
 }
 

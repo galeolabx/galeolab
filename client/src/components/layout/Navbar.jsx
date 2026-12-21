@@ -8,10 +8,7 @@ import styles from '../../styles/Navbar.module.css'
 const NAV_LINKS = [
   { label: 'Platform', id: 'platform' },
   { label: 'Solutions', id: 'solutions' },
-  { label: 'Technology', id: 'technology' },
   { label: 'Research', id: 'research' },
-  { label: 'Pricing', id: 'pricing' },
-  { label: 'Developers', id: 'developers' },
   { label: 'Company', id: 'company' },
 ]
 
@@ -39,16 +36,6 @@ function Navbar() {
 
   useEffect(() => { setMenuOpen(false) }, [location.pathname])
 
-  const scrollToSection = (event, id) => {
-    event.preventDefault()
-    setMenuOpen(false)
-    if (location.pathname !== '/') {
-      window.location.href = `/#${id}`
-      return
-    }
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       {logoutError && <p role="alert">{logoutError}</p>}
@@ -60,13 +47,12 @@ function Navbar() {
         <ul className={styles.navLinks}>
           {NAV_LINKS.map(link => (
             <li key={link.id}>
-              <a
-                href={`/#${link.id}`}
+              <Link
+                to={"/"+link.id} aria-current={location.pathname==="/"+link.id?"page":undefined} onClick={()=>setMenuOpen(false)}
                 className={styles.navLink}
-                onClick={event => scrollToSection(event, link.id)}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -94,19 +80,19 @@ function Navbar() {
         <div className={styles.actionGroup}>
           {user ? (
             <>
-              <Link to="/dashboard" className={styles.userBadge}>{user.fullName || user.email}</Link>
+              <Link to="/dashboard" className={styles.loginLink}>Account</Link>
               <button type="button" className={styles.logoutLink} onClick={handleLogout}>Logout</button>
             </>
           ) : (
-            <Link to="/login" className={styles.loginLink}>Login</Link>
+            <Link to="/login" className={styles.loginLink}>Sign in</Link>
           )}
-          <a href="/#contact" className={styles.hireCta} onClick={event => scrollToSection(event, 'contact')}>
-            Request Demo
+          <Link to="/early-access" onClick={()=>setMenuOpen(false)} className={styles.hireCta}>
+            Join early access
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" strokeWidth="2">
               <path d="M7 17L17 7M17 7H7M17 7v10"/>
             </svg>
-          </a>
+          </Link>
         </div>
 
         <button
@@ -122,14 +108,13 @@ function Navbar() {
 
       <div id="mobile-navigation" inert={menuOpen ? undefined : ""} className={`${styles.mobileMenu} ${menuOpen ? styles.mobileOpen : ''}`}>
         {NAV_LINKS.map(link => (
-          <a
+          <Link
             key={link.id}
-            href={`/#${link.id}`}
+            to={"/"+link.id} aria-current={location.pathname==="/"+link.id?"page":undefined} onClick={()=>setMenuOpen(false)}
             className={styles.mobileLink}
-            onClick={event => scrollToSection(event, link.id)}
           >
             {link.label}
-          </a>
+          </Link>
         ))}
         {user ? (
           <>
@@ -137,12 +122,11 @@ function Navbar() {
             <button type="button" className={styles.mobileLogout} onClick={handleLogout}>Logout</button>
           </>
         ) : (
-          <Link to="/login" className={styles.mobileLogin}>Login</Link>
+          <Link to="/login" className={styles.mobileLogin}>Sign in</Link>
         )}
-        <a href="/#contact" className={styles.mobileCta}
-          onClick={event => scrollToSection(event, 'contact')}>
-          Request Demo
-        </a>
+        <Link to="/early-access" onClick={()=>setMenuOpen(false)} className={styles.mobileCta}>
+          Join early access
+        </Link>
       </div>
 
       <div className={styles.navDivider} key={`div-${location.pathname}`} />

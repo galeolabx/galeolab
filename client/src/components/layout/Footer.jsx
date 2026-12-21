@@ -3,12 +3,9 @@ import galeolabWordmark from '../../assets/images/galeolab-wordmark.png'
 import styles from '../../styles/Footer.module.css'
 
 const FOOTER_GROUPS = [
-  { title: 'Products', links: ['AI Copilot', 'CAD Workspace', 'Simulation Cloud', 'Digital Twin'] },
-  { title: 'Solutions', links: ['Manufacturing', 'Automotive', 'Aerospace', 'Universities'] },
-  { title: 'Research', links: ['Publications', 'White Papers', 'Benchmarks', 'Engineering Blog'] },
-  { title: 'Developers', links: ['API', 'Documentation', 'SDK', 'Examples'] },
-  { title: 'Company', links: ['About', 'Mission', 'Careers', 'Investors'] },
-  { title: 'Support', links: ['Contact', 'Privacy', 'Terms'] },
+  { title: 'Explore', links: ['Platform','Solutions','Research'] },
+  { title: 'Company', links: ['Company','Contact','Privacy'] },
+  { title: 'Access', links: ['Early access','Sign in'] },
 ]
 
 const CONTACT_LINKS = [
@@ -73,11 +70,11 @@ function Footer() {
 
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <a href="/#home" className={styles.logo}>
+          <a href="/" className={styles.logo}>
             <img className={styles.logoImage} src={galeolabWordmark} alt="GaleoLab" />
           </a>
           <p className={styles.tagline}>
-            AI engineering platform for CAD, CFD, FEA, Digital Twin, cloud simulation, optimization, and engineering intelligence.
+            AI for engineering design and simulation.
           </p>
           <div className={styles.contact}>
             {CONTACT_LINKS.map(link => (
@@ -101,7 +98,7 @@ function Footer() {
             <ul className={styles.links}>
               {group.links.map(link => (
                 <li key={link}>
-                  <span className={styles.link}>{link}</span>
+                  <a className={styles.link} href={"/"+(link==="Sign in"?"login":link.toLowerCase().replace(" ","-"))+"/"}>{link}</a>
                 </li>
               ))}
             </ul>
@@ -123,7 +120,7 @@ function Footer() {
       <div className={styles.bottom}>
         <div className={styles.bottomInner}>
           <p className={styles.copy}>&copy; {year} GaleoLab. All rights reserved.</p>
-          <p className={styles.tagStrip}>Products &bull; Solutions &bull; Research &bull; Developers &bull; Company &bull; Support</p>
+
         </div>
       </div>
     </footer>

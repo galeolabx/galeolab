@@ -63,7 +63,7 @@
   display: block;
   padding: 8px 10px;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--color-text-secondary);
   border-radius: var(--radius-sm);
@@ -96,7 +96,7 @@
 .themeToggle:hover {
   border-color: var(--color-accent-primary);
   color: var(--color-accent-primary);
-  transform: translateY(-1px);
+
 }
 
 /* Theme-aware foreground for accent buttons. */
@@ -144,7 +144,7 @@
 }
 
 .hireCta:hover {
-  transform: translateY(-1px);
+
   background: var(--color-button-hover);
 }
 
@@ -240,18 +240,11 @@
   left: 0;
   bottom: 0;
   height: 1px;
-  width: 0;
-  background: var(--color-accent-primary);
-  transform-origin: left;
-  animation: growDivider 0.55s ease forwards;
-  animation-delay: 0.35s;
+  width: 100%;
+  background: var(--color-border);
 }
 
-@keyframes growDivider {
-  to { width: 100%; }
-}
-
-@media (max-width: 1100px) {
+@media (max-width: 995px) {
   .navLinks, .actionGroup { display: none; }
   .themeToggle { margin-left: auto; }
   .burger { display: flex; margin-left: 12px; }
@@ -270,3 +263,8 @@
     margin-inline: -15px;
   }
 }
+
+.logoutLink {border:none;cursor:pointer;color:inherit;background:transparent;font:inherit;font-size:14px}
+ .hireCta {border-radius:999px}
+
+.navLink[aria-current],.mobileLink[aria-current]{color:var(--color-text-primary);text-decoration:underline;text-underline-offset:6px}

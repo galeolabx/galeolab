@@ -43,7 +43,7 @@ export function PortalShell({ title, children }) {
     <section className={styles.page}>
       <div className={styles.shell}>
         <aside className={styles.infoPanel}>
-          {title === "Join GaleoLab" && (
+          {title === "Complete your profile" && (
             <img
               className={styles.signupLogo}
               src={signupLogo}
@@ -55,8 +55,7 @@ export function PortalShell({ title, children }) {
           <p>GALEOLAB · EARLY ACCESS</p>
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.subtitle}>
-            Engineering ideas start here. Register your interests and join our
-            engineering services waitlist.
+            Manage your engineering interests and early access profile.
           </p>
           <p>CAD · FEA · CFD · Research</p>
         </aside>
@@ -232,7 +231,7 @@ export default function Portal() {
     return <Navigate to="/verify-email" replace />;
   const resend = async () => {
     await sendEmailVerification(user, {
-      url: window.location.origin + "/#/verify-email",
+      url: window.location.origin + "/verify-email/",
     });
     setCooldown(60);
     setMessage("Verification email sent. Check your inbox and spam folder.");
@@ -243,7 +242,7 @@ export default function Portal() {
       if (!configured) throw new Error("Account access is not configured yet.");
       if (forgot) {
         await sendPasswordResetEmail(auth, form.email.trim(), {
-          url: window.location.origin + "/#/login",
+          url: window.location.origin + "/login/",
         });
         setMessage(
           "If an account exists for this email, a password reset link will be sent.",
@@ -278,7 +277,7 @@ export default function Portal() {
         }
         try {
           await sendEmailVerification(created, {
-            url: window.location.origin + "/#/verify-email",
+            url: window.location.origin + "/verify-email/",
           });
         } catch {
           emailFailed = true;
@@ -317,7 +316,7 @@ export default function Portal() {
     <PortalShell
       title={
         signup
-          ? "Join GaleoLab"
+          ? "Complete your profile"
           : login
             ? "Welcome back"
             : forgot
@@ -597,7 +596,7 @@ export function EmailAction() {
     window.history.replaceState(
       {},
       "",
-      window.location.pathname + "#/auth/action",
+      window.location.pathname,
     );
   }, []);
   const [password, setPassword] = useState("");

@@ -1,27 +1,37 @@
 import React from "react";
-import { HashRouter, Navigate, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  useLocation,
+  Navigate,
+  Routes,
+  Route,
+} from "react-router-dom";
 import BaseLayout from "./components/layout/BaseLayout";
 import Home from "./pages/Home/Home";
-import Portal, { EmailAction, PortalShell } from "./pages/Portal";
+import Portal, { EmailAction } from "./pages/Portal";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
-const sections = {
-  platform: "platform",
-  solutions: "solutions",
-  services: "solutions",
-  technology: "technology",
-  research: "research",
-  pricing: "pricing",
-  developers: "developers",
-  company: "company",
-  about: "company",
-  career: "company",
-  portfolio: "solutions",
-  contact: "contact",
-};
+import { pages, aliases, meta } from "./lib/seo";
+function Head() {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    const { title, description, url, robots } = meta(
+      pathname.slice(1) || "home",
+    );
+    document.title = title;
+    document.querySelector("link[rel=canonical]").href = url;
+    for (const [key, value] of Object.entries({ title, description, url })) {
+      document.querySelector('[property="og:' + key + '"]').content = value;
+    }
+    document.querySelector("[name=description]").content = description;
+    document.querySelector("[name=robots]").content = robots;
+  }, [pathname]);
+  return null;
+}
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
+      <Head />
       <Routes>
         <Route path="/" element={<BaseLayout />}>
           <Route index element={<Home />} />
@@ -41,34 +51,21 @@ export default function App() {
           />
           <Route path="auth/action" element={<EmailAction />} />
           <Route path="admin" element={<Admin />} />
-          <Route
-            path="privacy"
-            element={
-              <PortalShell title="Account privacy">
-                <p>
-                  We collect your email, contact phone number and selected
-                  engineering interests to manage your account and early-access
-                  waitlist. Firebase Authentication manages passwords; passwords
-                  are never stored in your profile. Authorized GaleoLab
-                  administrators can view registration information. No SMS
-                  verification or marketing subscription is included. You can
-                  update or delete your profile from your account. Existing
-                  project records, if any, require a separate migration and
-                  retention review.
-                </p>
-              </PortalShell>
-            }
-          />
-          {Object.entries(sections).map(([path, section]) => (
+          {Object.keys(pages)
+            .filter((k) => k !== "home")
+            .map((k) => (
+              <Route key={k} path={k} element={<Home page={k} />} />
+            ))}
+          {Object.entries(aliases).map(([path, section]) => (
             <Route
               key={path}
               path={path}
-              element={<Navigate to={"/#" + section} replace />}
+              element={<Navigate to={"/" + section} replace />}
             />
           ))}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
