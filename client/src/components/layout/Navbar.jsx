@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
-import galeolabWordmark from '../../assets/images/galeolab-wordmark.png'
 import styles from '../../styles/Navbar.module.css'
 
 const NAV_LINKS = [
@@ -41,7 +40,7 @@ function Navbar() {
       {logoutError && <p role="alert">{logoutError}</p>}
       <div className={styles.inner}>
         <Link to="/" className={styles.logo} aria-label="GaleoLab home">
-          <img className={styles.logoImage} src={galeolabWordmark} alt="GaleoLab" />
+          <img className={styles.logoImage} src={theme === "dark" ? "/galeolab-dark.svg" : "/galeolab-light.svg"} alt="GaleoLab" />
         </Link>
 
         <ul className={styles.navLinks}>

@@ -38,18 +38,12 @@
 
 .logoImage {
   display: block;
-  width: 224px;
-  height: 44px;
+  width: 178px;
   max-width: 100%;
-  object-fit: cover;
-  object-position: center;
-  margin-inline: -18px;
-  transition: filter var(--transition-fast), opacity var(--transition-fast);
+  height: auto;
 }
 
-[data-theme='dark'] .logoImage {
-  filter: brightness(0) invert(1);
-}
+
 
 .navLinks {
   display: flex;
@@ -257,11 +251,7 @@
     gap: 14px;
   }
 
-  .logoImage {
-    width: 192px;
-    height: 38px;
-    margin-inline: -15px;
-  }
+  .logoImage { width: 144px; }
 }
 
 .logoutLink {border:none;cursor:pointer;color:inherit;background:transparent;font:inherit;font-size:14px}

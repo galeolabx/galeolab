@@ -35,7 +35,6 @@ import {
 } from "../lib/registration";
 import { saveProfile } from "../lib/profiles";
 import styles from "../styles/Auth.module.css";
-import signupLogo from "../assets/images/galeolab-signup-logo.png";
 import "./Portal.css";
 
 export function PortalShell({ title, children }) {
@@ -46,10 +45,10 @@ export function PortalShell({ title, children }) {
           {title === "Complete your profile" && (
             <img
               className={styles.signupLogo}
-              src={signupLogo}
+              src="/galeolab-dark.svg"
               alt="GaleoLab emblem and wordmark"
-              width="1254"
-              height="1254"
+              width="464"
+              height="79"
             />
           )}
           <p>GALEOLAB · EARLY ACCESS</p>

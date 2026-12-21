@@ -1,5 +1,4 @@
 import React from 'react'
-import galeolabWordmark from '../../assets/images/galeolab-wordmark.png'
 import styles from '../../styles/Footer.module.css'
 
 const FOOTER_GROUPS = [
@@ -71,7 +70,7 @@ function Footer() {
       <div className={styles.inner}>
         <div className={styles.brand}>
           <a href="/" className={styles.logo}>
-            <img className={styles.logoImage} src={galeolabWordmark} alt="GaleoLab" />
+            <img className={styles.logoImage} src="/galeolab-dark.svg" alt="GaleoLab" />
           </a>
           <p className={styles.tagline}>
             AI for engineering design and simulation.

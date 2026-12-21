@@ -32,13 +32,9 @@
 
 .logoImage {
   display: block;
-  width: 232px;
-  height: 46px;
+  width: 194px;
   max-width: 100%;
-  object-fit: cover;
-  object-position: center;
-  margin-inline: -19px;
-  filter: brightness(0) invert(1);
+  height: auto;
 }
 
 .tagline {
