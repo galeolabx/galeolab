@@ -1,3 +1,4 @@
+import HiringLink from "../../components/HiringLink";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import portrait from "../../assets/images/founder.jpg";
@@ -38,7 +39,7 @@ const solutions = [
 function Access() {
   return (
     <Link className="join" to="/early-access">
-      Join early access <span aria-hidden="true">↗</span>
+      Join Waitlist <span aria-hidden="true">↗</span>
     </Link>
   );
 }
@@ -188,6 +189,7 @@ export default function Home({ page = "home" }) {
             optimization for mechanical, aerospace and manufacturing engineers.
           </p>
           <div className="actions">
+            <HiringLink className="outline" />
             <Access />
             <Link className="outline" to="/platform">
               Explore platform
@@ -255,7 +257,10 @@ export default function Home({ page = "home" }) {
       {!["early-access", "privacy"].includes(page) && (
         <section className="closing">
           <h2>Interested in early access?</h2>
-          <Access />
+          <div className="actions">
+            <HiringLink className="outline" />
+            <Access />
+          </div>
         </section>
       )}
     </div>

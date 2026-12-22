@@ -1,3 +1,4 @@
+import HiringLink from '../HiringLink'
 import React, { useState, useEffect, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../context/ThemeContext'
@@ -85,8 +86,9 @@ function Navbar() {
           ) : (
             <Link to="/login" className={styles.loginLink}>Sign in</Link>
           )}
+          <HiringLink className={styles.loginLink} />
           <Link to="/early-access" onClick={()=>setMenuOpen(false)} className={styles.hireCta}>
-            Join early access
+            Join Waitlist
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" strokeWidth="2">
               <path d="M7 17L17 7M17 7H7M17 7v10"/>
@@ -123,9 +125,12 @@ function Navbar() {
         ) : (
           <Link to="/login" className={styles.mobileLogin}>Sign in</Link>
         )}
-        <Link to="/early-access" onClick={()=>setMenuOpen(false)} className={styles.mobileCta}>
-          Join early access
-        </Link>
+        <div className={styles.mobileActions}>
+          <HiringLink className={styles.loginLink} onClick={()=>setMenuOpen(false)} />
+          <Link to="/early-access" onClick={()=>setMenuOpen(false)} className={styles.mobileCta}>
+            Join Waitlist
+          </Link>
+        </div>
       </div>
 
       <div className={styles.navDivider} key={`div-${location.pathname}`} />
