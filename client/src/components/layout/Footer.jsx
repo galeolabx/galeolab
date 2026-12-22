@@ -10,7 +10,6 @@ const FOOTER_GROUPS = [
 const CONTACT_LINKS = [
   { label: 'galeolab@gmail.com', href: 'mailto:galeolab@gmail.com', icon: 'mail' },
   { label: '+880 1633 681482', href: 'tel:+8801633681482', icon: 'phone' },
-  { label: 'WhatsApp', href: 'https://wa.me/8801633681482', icon: 'whatsapp' },
 ]
 
 const SOCIALS = [
@@ -20,6 +19,7 @@ const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/galeolab/', icon: 'instagram' },
   { label: 'GitHub', href: 'https://github.com/galeolabx', icon: 'github' },
   { label: 'YouTube', href: 'https://www.youtube.com/@GaleoLab', icon: 'youtube' },
+  { label: 'WhatsApp', href: 'https://wa.me/8801633681482', icon: 'whatsapp' },
 ]
 
 function LinkIcon({ name }) {
@@ -75,20 +75,6 @@ function Footer() {
           <p className={styles.tagline}>
             AI for engineering design and simulation.
           </p>
-          <div className={styles.contact}>
-            {CONTACT_LINKS.map(link => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith('http') ? '_blank' : undefined}
-                rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className={styles.contactLink}
-              >
-                <LinkIcon name={link.icon} />
-                <span>{link.label}</span>
-              </a>
-            ))}
-          </div>
         </div>
 
         {FOOTER_GROUPS.map(group => (
@@ -103,16 +89,31 @@ function Footer() {
             </ul>
           </div>
         ))}
-      </div>
 
-      <div className={styles.socialRow}>
-        <div className={styles.socialInner}>
-          {SOCIALS.map(social => (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
-              <LinkIcon name={social.icon} />
-              <span>{social.label}</span>
-            </a>
-          ))}
+        <div className={styles.connect}>
+          <h4 className={styles.colTitle}>Connect</h4>
+          <div className={styles.contact}>
+            {CONTACT_LINKS.map(link => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith('http') ? '_blank' : undefined}
+                rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className={styles.contactLink}
+              >
+                <LinkIcon name={link.icon} />
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </div>
+          <div className={styles.socialInner}>
+            {SOCIALS.map(social => (
+              <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
+                <LinkIcon name={social.icon} />
+                <span>{social.label}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
