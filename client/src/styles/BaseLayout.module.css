@@ -1,8 +1,41 @@
 .layout {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  overflow-x: clip;
   background-color: var(--color-bg-primary);
 }
 
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .main { flex: 1; }
+
+/* Slide viewport snapshots so pages of different lengths stay aligned. */
+.layout > nav { view-transition-name: galeo-header; }
+
+::view-transition-group(galeo-header) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: page-enter var(--page-duration) cubic-bezier(.45, 0, .2, 1) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: page-exit;
+}
+
+@keyframes page-enter {
+  from { transform: translateX(var(--page-entry)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes page-exit {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--page-entry))); }
+}

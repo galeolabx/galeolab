@@ -5,7 +5,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import styles from '../../styles/Navbar.module.css'
 
-const NAV_LINKS = [
+export const NAV_LINKS = [
   { label: 'Platform', id: 'platform' },
   { label: 'Solutions', id: 'solutions' },
   { label: 'Research', id: 'research' },
@@ -14,7 +14,6 @@ const NAV_LINKS = [
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   const { theme, toggleTheme } = useTheme()
   const { user, logout } = useAuth()
@@ -34,8 +33,6 @@ function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [handleScroll])
 
-  useEffect(() => { setMenuOpen(false) }, [location.pathname])
-
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       {logoutError && <p role="alert">{logoutError}</p>}
@@ -48,7 +45,7 @@ function Navbar() {
           {NAV_LINKS.map(link => (
             <li key={link.id}>
               <Link
-                to={"/"+link.id} aria-current={location.pathname==="/"+link.id?"page":undefined} onClick={()=>setMenuOpen(false)}
+                to={"/"+link.id} aria-current={location.pathname==="/"+link.id?"page":undefined}
                 className={styles.navLink}
               >
                 {link.label}
@@ -87,50 +84,14 @@ function Navbar() {
             <Link to="/login" className={styles.loginLink}>Sign in</Link>
           )}
           <HiringLink className={styles.loginLink} />
-          <Link to="/early-access" onClick={()=>setMenuOpen(false)} className={styles.hireCta}>
-            Join Waitlist
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2">
-              <path d="M7 17L17 7M17 7H7M17 7v10"/>
-            </svg>
-          </Link>
         </div>
-
-        <button
-          className={`${styles.burger} ${menuOpen ? styles.open : ''}`}
-          onClick={() => setMenuOpen(prev => !prev)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-        >
-          <span /><span /><span />
-        </button>
-      </div>
-
-      <div id="mobile-navigation" inert={menuOpen ? undefined : ""} className={`${styles.mobileMenu} ${menuOpen ? styles.mobileOpen : ''}`}>
-        {NAV_LINKS.map(link => (
-          <Link
-            key={link.id}
-            to={"/"+link.id} aria-current={location.pathname==="/"+link.id?"page":undefined} onClick={()=>setMenuOpen(false)}
-            className={styles.mobileLink}
-          >
-            {link.label}
-          </Link>
-        ))}
-        {user ? (
-          <>
-            <Link to="/dashboard" className={styles.mobileUser}>{user.fullName || user.email}</Link>
-            <button type="button" className={styles.mobileLogout} onClick={handleLogout}>Logout</button>
-          </>
-        ) : (
-          <Link to="/login" className={styles.mobileLogin}>Sign in</Link>
-        )}
-        <div className={styles.mobileActions}>
-          <HiringLink className={styles.loginLink} onClick={()=>setMenuOpen(false)} />
-          <Link to="/early-access" onClick={()=>setMenuOpen(false)} className={styles.mobileCta}>
-            Join Waitlist
-          </Link>
-        </div>
+        <Link to="/early-access" className={styles.hireCta}>
+          Join Waitlist
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="2">
+            <path d="M7 17L17 7M17 7H7M17 7v10"/>
+          </svg>
+        </Link>
       </div>
 
       <div className={styles.navDivider} key={`div-${location.pathname}`} />
