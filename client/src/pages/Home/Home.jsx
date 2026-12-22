@@ -2,6 +2,7 @@ import HiringLink from "../../components/HiringLink";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import portrait from "../../assets/images/founder.jpg";
+import companyPortrait from "../../assets/images/rakib-180.png";
 import "./site.css";
 
 const platform = [
@@ -46,7 +47,7 @@ function Access() {
 function Founder({ company = false }) {
   return (
     <section className="wrap founder">
-      <img src={portrait} loading="lazy" alt="Md Rakibul Islam" />
+      <img src={company ? companyPortrait : portrait} loading="lazy" alt="Md Rakibul Islam" />
       <div>
         <small>Founder</small>
         {company ? (
