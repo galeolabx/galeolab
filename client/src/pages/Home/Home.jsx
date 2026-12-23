@@ -1,7 +1,6 @@
 import HiringLink from "../../components/HiringLink";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import portrait from "../../assets/images/founder.jpg";
 import companyPortrait from "../../assets/images/rakib-180.png";
 import profileIcon from "../../assets/images/rakib-16.png";
 import "./site.css";
@@ -103,46 +102,27 @@ function FounderLinks() {
   );
 }
 
-function Founder({ company = false }) {
+function Founder() {
   return (
     <section className="wrap founder">
-      <img src={company ? companyPortrait : portrait} loading="lazy" alt="Md Rakibul Islam" />
+      <img src={companyPortrait} loading="lazy" alt="Md Rakibul Islam" />
       <div>
         <small>Founder</small>
-        {company ? (
-          <>
-            <h2>MD RAKIBUL ISLAM (RAKIB)</h2>
-            <p><strong>Founder &amp; Research Lead, GaleoLab.</strong></p>
-            <p>
-              I lead Scientific AI and Computational Aerospace Research at
-              GaleoLab. We’re building AI-integrated engineering software grounded
-              in computational physics and high-performance computing.
-            </p>
-            <p>
-              My research focuses on computational fluid dynamics (CFD),
-              aerothermodynamics, turbulence, and high-speed flows. I’m
-              particularly interested in how AI can accelerate simulations and
-              advance engineering design.
-            </p>
-          </>
-        ) : (
-          <>
-            <h2>Md Rakibul Islam (Rakib)</h2>
-            <p>Mechanical Design & Simulation Engineer</p>
-            <p>
-              Rakib founded GaleoLab to bring design and simulation closer together.
-              His interests include computational fluid dynamics, finite element
-              analysis and design optimization.
-            </p>
-          </>
-        )}
+        <h2>MD RAKIBUL ISLAM (RAKIB)</h2>
+        <p><strong>Founder &amp; Research Lead, GaleoLab.</strong></p>
+        <p>
+          I lead Scientific AI and Computational Aerospace Research at
+          GaleoLab. We’re building AI-integrated engineering software grounded
+          in computational physics and high-performance computing.
+        </p>
+        <p>
+          My research focuses on computational fluid dynamics (CFD),
+          aerothermodynamics, turbulence, and high-speed flows. I’m
+          particularly interested in how AI can accelerate simulations and
+          advance engineering design.
+        </p>
         <div className="actions">
-          {company ? <FounderLinks /> : (
-            <>
-              <a href="https://rakib-surma.github.io/">Academic profile ↗</a>
-              <a href="https://www.linkedin.com/in/rakib-surma/">LinkedIn ↗</a>
-            </>
-          )}
+          <FounderLinks />
         </div>
       </div>
     </section>
@@ -302,7 +282,7 @@ export default function Home({ page = "home" }) {
           </p>
           <Link to="/contact">Contact GaleoLab →</Link>
         </section>
-        <Founder company />
+        <Founder />
       </>
     );
   else if (page === "privacy")
